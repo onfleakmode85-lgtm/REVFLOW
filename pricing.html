@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing — RevenueOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">▶</span>
+        <span class="logo-text">RevenueOS</span>
+      </a>
+      <div class="nav-links">
+        <a href="scan.html">Scan</a>
+        <a href="framework.html">Framework</a>
+        <a href="playbooks.html">Playbooks</a>
+        <a href="challenge.html">Challenges</a>
+        <a href="pricing.html" class="nav-active">Pricing</a>
+        <a href="partner.html">Partners</a>
+        <a href="pilot.html">Pilot</a>
+        <a href="contact.html" class="nav-cta">Contact</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="scan.html" class="mobile-link">Scan</a>
+      <a href="framework.html" class="mobile-link">Framework</a>
+      <a href="playbooks.html" class="mobile-link">Playbooks</a>
+      <a href="challenge.html" class="mobile-link">Challenges</a>
+      <a href="pricing.html" class="mobile-link">Pricing</a>
+      <a href="partner.html" class="mobile-link">Partners</a>
+      <a href="pilot.html" class="mobile-link">Pilot</a>
+      <a href="contact.html" class="mobile-link">Contact</a>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="container">
+      <div class="page-eyebrow">Plans & Pricing</div>
+      <h1 class="page-title">Simple, Scalable Pricing</h1>
+      <p class="page-sub">Start free with your Revenue Scan. Upgrade when you're ready to go deeper. Every plan includes a money-back guarantee.</p>
+    </div>
+  </div>
+
+  <section class="section pricing-section">
+    <div class="container">
+
+      <!-- BILLING TOGGLE -->
+      <div class="billing-toggle">
+        <span class="bt-label" id="bt-monthly-label" style="color:#fff">Monthly</span>
+        <div class="bt-switch" id="bt-switch" onclick="toggleBilling()">
+          <div class="bt-knob" id="bt-knob"></div>
+        </div>
+        <span class="bt-label" id="bt-annual-label">Annual <span class="bt-save">Save 20%</span></span>
+      </div>
+
+      <!-- PRICING GRID -->
+      <div class="pricing-grid">
+
+        <!-- SCAN -->
+        <div class="pricing-card" data-tier="scan">
+          <div class="pc-tier-badge">SCAN <span class="pc-free-trial">2 WEEKS FREE</span></div>
+          <div class="pc-price-wrap">
+            <span class="pc-dollar">$</span>
+            <span class="pc-price" data-monthly="29" data-annual="23">29</span>
+            <span class="pc-period">/mo</span>
+          </div>
+          <div class="pc-users">1 user</div>
+          <div class="pc-divider"></div>
+          <ul class="pc-features">
+            <li><span class="pc-check">✓</span> Revenue Opportunity Scan</li>
+            <li><span class="pc-check">✓</span> Revenue Health Score</li>
+            <li><span class="pc-check">✓</span> Leak Detection Report</li>
+            <li><span class="pc-dash">—</span> Leak Analysis</li>
+            <li><span class="pc-dash">—</span> DIY Recovery Playbooks</li>
+            <li><span class="pc-dash">—</span> Executive Brief</li>
+            <li><span class="pc-dash">—</span> Guided Recovery</li>
+            <li><span class="pc-dash">—</span> Team Access</li>
+          </ul>
+          <a href="mailto:onfleakmode85@gmail.com?subject=RevenueOS%202-Week%20Free%20Trial" class="btn btn-primary btn-full pc-btn">START FREE TRIAL</a>
+        </div>
+
+        <!-- DIAGNOSE -->
+        <div class="pricing-card" data-tier="diagnose">
+          <div class="pc-tier-badge">DIAGNOSE</div>
+          <div class="pc-price-wrap">
+            <span class="pc-dollar">$</span>
+            <span class="pc-price" data-monthly="49" data-annual="39">49</span>
+            <span class="pc-period">/mo</span>
+          </div>
+          <div class="pc-users">Up to 10 users</div>
+          <div class="pc-divider"></div>
+          <ul class="pc-features">
+            <li><span class="pc-check">✓</span> Everything in Scan</li>
+            <li><span class="pc-check">✓</span> Leak Analysis</li>
+            <li><span class="pc-check">✓</span> DIY Recovery Playbooks</li>
+            <li><span class="pc-check">✓</span> Executive Brief</li>
+            <li><span class="pc-dash">—</span> Guided Recovery</li>
+            <li><span class="pc-dash">—</span> Progress Tracking</li>
+            <li><span class="pc-dash">—</span> Prevention Tools</li>
+            <li><span class="pc-dash">—</span> Team Access</li>
+          </ul>
+          <a href="mailto:onfleakmode85@gmail.com?subject=RevenueOS%20DIAGNOSE%20Plan%20-%20Get%20Started" class="btn btn-outline btn-full pc-btn">GET STARTED — DIAGNOSE</a>
+        </div>
+
+        <!-- RECOVER — MOST POPULAR -->
+        <div class="pricing-card pricing-card--featured" data-tier="recover">
+          <div class="pc-popular-badge">MOST POPULAR</div>
+          <div class="pc-tier-badge">RECOVER</div>
+          <div class="pc-price-wrap">
+            <span class="pc-dollar">$</span>
+            <span class="pc-price" data-monthly="99" data-annual="79">99</span>
+            <span class="pc-period">/mo</span>
+          </div>
+          <div class="pc-users">Up to 25 users</div>
+          <div class="pc-divider"></div>
+          <ul class="pc-features">
+            <li><span class="pc-check">✓</span> Everything in Diagnose</li>
+            <li><span class="pc-check">✓</span> Guided Recovery Plan</li>
+            <li><span class="pc-check">✓</span> Progress Tracking</li>
+            <li><span class="pc-check">✓</span> Prevention Tools</li>
+            <li><span class="pc-dash">—</span> Assisted Recovery</li>
+            <li><span class="pc-dash">—</span> Team Access</li>
+            <li><span class="pc-dash">—</span> Executive Dashboards</li>
+            <li><span class="pc-dash">—</span> Multi-Location</li>
+          </ul>
+          <a href="mailto:onfleakmode85@gmail.com?subject=RevenueOS%20RECOVER%20Plan%20-%20Get%20Started" class="btn btn-primary btn-full pc-btn">GET STARTED — RECOVER</a>
+        </div>
+
+        <!-- TEAM -->
+        <div class="pricing-card" data-tier="team">
+          <div class="pc-tier-badge">TEAM</div>
+          <div class="pc-price-wrap">
+            <span class="pc-dollar">$</span>
+            <span class="pc-price" data-monthly="199" data-annual="159">199</span>
+            <span class="pc-period">/mo</span>
+          </div>
+          <div class="pc-users">Up to 50 users</div>
+          <div class="pc-divider"></div>
+          <ul class="pc-features">
+            <li><span class="pc-check">✓</span> Everything in Recover</li>
+            <li><span class="pc-check">✓</span> Assisted Recovery</li>
+            <li><span class="pc-check">✓</span> Team Access</li>
+            <li><span class="pc-check">✓</span> Executive Dashboards</li>
+            <li><span class="pc-dash">—</span> Multi-Location Support</li>
+            <li><span class="pc-dash">—</span> Security Controls</li>
+            <li><span class="pc-dash">—</span> Custom Workflows</li>
+            <li><span class="pc-dash">—</span> Dedicated Support</li>
+          </ul>
+          <a href="mailto:onfleakmode85@gmail.com?subject=RevenueOS%20TEAM%20Plan%20-%20Get%20Started" class="btn btn-outline btn-full pc-btn">GET STARTED — TEAM</a>
+        </div>
+
+        <!-- ENTERPRISE -->
+        <div class="pricing-card pricing-card--enterprise" data-tier="enterprise">
+          <div class="pc-tier-badge">ENTERPRISE</div>
+          <div class="pc-price-wrap">
+            <span class="pc-dollar">$</span>
+            <span class="pc-price" data-monthly="399" data-annual="319">399</span>
+            <span class="pc-period pc-period--plus">/mo+</span>
+          </div>
+          <div class="pc-users">Up to 100 users</div>
+          <div class="pc-divider"></div>
+          <ul class="pc-features">
+            <li><span class="pc-check">✓</span> Everything in Team</li>
+            <li><span class="pc-check">✓</span> Multi-Location Support</li>
+            <li><span class="pc-check">✓</span> Security Controls</li>
+            <li><span class="pc-check">✓</span> Custom Workflows</li>
+            <li><span class="pc-check">✓</span> Dedicated Account Manager</li>
+            <li><span class="pc-check">✓</span> Custom Integrations</li>
+            <li><span class="pc-check">✓</span> Priority Support</li>
+            <li><span class="pc-check">✓</span> White-Label Options</li>
+          </ul>
+          <a href="mailto:onfleakmode85@gmail.com?subject=RevenueOS%20ENTERPRISE%20Plan%20-%20Get%20Started" class="btn btn-outline btn-full pc-btn">GET STARTED — ENTERPRISE</a>
+        </div>
+
+      </div>
+
+      <!-- FREE SCAN CTA -->
+      <div class="pricing-free-bar">
+        <div class="pfb-left">
+          <div class="pfb-icon">⬡</div>
+          <div>
+            <div class="pfb-title">Not sure which plan is right for you?</div>
+            <div class="pfb-sub">Run the free Revenue Scan first — no account needed, takes 30 seconds, shows your exact opportunity.</div>
+          </div>
+        </div>
+        <a href="scan.html" class="btn btn-primary">Run Free Scan →</a>
+      </div>
+
+      <!-- PARTNER REVENUE TABLE -->
+      <div style="margin-top:80px">
+        <div class="section-header">
+          <div class="section-eyebrow">Partner Program</div>
+          <h2 class="section-title">Your 50% Revenue Share</h2>
+          <p class="section-sub">Partners earn 50% of net revenue from every business they introduce to RevenueOS — every month, for as long as they stay.</p>
+        </div>
+        <div class="partner-earn-table">
+          <div class="pet-header">
+            <div>Plan</div>
+            <div>Price/mo</div>
+            <div>Your Share (50%)</div>
+            <div>10 Businesses</div>
+            <div>50 Businesses</div>
+          </div>
+          <div class="pet-row">
+            <div class="pet-plan">SCAN</div>
+            <div>$29</div>
+            <div class="pet-share">$14.50</div>
+            <div>$145/mo</div>
+            <div class="pet-big">$725/mo</div>
+          </div>
+          <div class="pet-row">
+            <div class="pet-plan">DIAGNOSE</div>
+            <div>$49</div>
+            <div class="pet-share">$24.50</div>
+            <div>$245/mo</div>
+            <div class="pet-big">$1,225/mo</div>
+          </div>
+          <div class="pet-row pet-row--featured">
+            <div class="pet-plan">RECOVER ⭐</div>
+            <div>$99</div>
+            <div class="pet-share">$49.50</div>
+            <div>$495/mo</div>
+            <div class="pet-big">$2,475/mo</div>
+          </div>
+          <div class="pet-row">
+            <div class="pet-plan">TEAM</div>
+            <div>$199</div>
+            <div class="pet-share">$99.50</div>
+            <div>$995/mo</div>
+            <div class="pet-big">$4,975/mo</div>
+          </div>
+          <div class="pet-row">
+            <div class="pet-plan">ENTERPRISE</div>
+            <div>$399+</div>
+            <div class="pet-share">$199.50+</div>
+            <div>$1,995/mo</div>
+            <div class="pet-big">$9,975/mo</div>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:28px">
+          <a href="partner.html" class="btn btn-primary"><span class="btn-icon">→</span> Learn About the Partner Program</a>
+        </div>
+      </div>
+
+      <!-- GUARANTEE -->
+      <div class="pricing-guarantee">
+        <div class="pg-icon">🛡</div>
+        <div>
+          <div class="pg-title">Money-Back Guarantee on Every Plan</div>
+          <div class="pg-sub">If you don't find measurable value in your first 30 days, we'll refund your subscription. No questions asked, no hoops to jump through.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-mark">▶</span>
+          <span class="logo-text">RevenueOS</span>
+        </a>
+        <p class="footer-tagline">Business Challenge & Opportunity Platform</p>
+      </div>
+      <div class="footer-links">
+        <a href="scan.html">Revenue Scan</a>
+        <a href="playbooks.html">Playbooks</a>
+        <a href="framework.html">Framework</a>
+        <a href="challenge.html">Submit Challenge</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="partner.html">Partners</a>
+        <a href="pilot.html">Founding Pilot</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 RevenueOS. All rights reserved.</span>
+        <span class="footer-status"><span class="pulse-dot small"></span> Systems Operational</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    let isAnnual = false;
+    function toggleBilling() {
+      isAnnual = !isAnnual;
+      document.getElementById('bt-knob').style.transform = isAnnual ? 'translateX(24px)' : 'translateX(0)';
+      document.getElementById('bt-switch').style.background = isAnnual ? 'var(--green)' : '';
+      document.getElementById('bt-monthly-label').style.color = isAnnual ? 'var(--text-muted)' : '#fff';
+      document.getElementById('bt-annual-label').style.color = isAnnual ? '#fff' : 'var(--text-muted)';
+      document.querySelectorAll('.pc-price').forEach(el => {
+        el.textContent = isAnnual ? el.dataset.annual : el.dataset.monthly;
+      });
+    }
+  </script>
+</body>
+</html>

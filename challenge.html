@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submit a Challenge — RevenueOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">▶</span>
+        <span class="logo-text">RevenueOS</span>
+      </a>
+      <div class="nav-links">
+        <a href="scan.html">Scan</a>
+        <a href="framework.html">Framework</a>
+        <a href="challenge.html" class="nav-active">Challenges</a>
+        <a href="pilot.html">Pilot</a>
+        <a href="contact.html" class="nav-cta">Contact</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="scan.html" class="mobile-link">Scan</a>
+      <a href="framework.html" class="mobile-link">Framework</a>
+      <a href="playbooks.html" class="mobile-link">Playbooks</a>
+      <a href="challenge.html" class="mobile-link">Challenges</a>
+      <a href="pricing.html" class="mobile-link">Pricing</a>
+      <a href="partner.html" class="mobile-link">Partners</a>
+      <a href="pilot.html" class="mobile-link">Pilot</a>
+      <a href="contact.html" class="mobile-link">Contact</a>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="container">
+      <div class="page-eyebrow">Challenge Submission</div>
+      <h1 class="page-title">What's Your Biggest Business Challenge?</h1>
+      <p class="page-sub">Tell us what's holding your business back. Every submission is reviewed and forms the basis of a personalized RevenueOS analysis.</p>
+    </div>
+  </div>
+
+  <section class="section challenge-section">
+    <div class="container">
+      <div class="challenge-layout">
+        <div class="challenge-intro">
+          <div class="section-eyebrow">Why Submit?</div>
+          <h2 class="section-title" style="font-size:28px;">Real problems deserve real answers.</h2>
+          <p class="section-sub" style="text-align:left; margin:0 0 32px;">Generic business advice doesn't move the needle. RevenueOS reviews every submission and builds a response specific to your situation, your numbers, and your market.</p>
+          <div class="challenge-features">
+            <div class="cf-item"><span class="cf-check">✓</span> Confidential & secure</div>
+            <div class="cf-item"><span class="cf-check">✓</span> Reviewed by a human expert</div>
+            <div class="cf-item"><span class="cf-check">✓</span> Response within 48 hours</div>
+            <div class="cf-item"><span class="cf-check">✓</span> No obligation to purchase anything</div>
+          </div>
+          <div class="challenge-pilot-nudge">
+            <div class="cpn-label">Want a deeper review?</div>
+            <p>The <a href="pilot.html" class="accent-link">Founding Partner Pilot ($99)</a> includes a full expert analysis of your challenge plus your revenue scan results.</p>
+          </div>
+        </div>
+        <div class="challenge-form-card">
+          <div class="card-header">
+            <span class="card-badge">SECURE SUBMISSION</span>
+            <div class="card-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div id="challenge-form-wrap">
+            <div class="challenge-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="ch-name">Name</label>
+                  <input type="text" id="ch-name" placeholder="Your full name" />
+                </div>
+                <div class="form-group">
+                  <label for="ch-company">Company Name</label>
+                  <input type="text" id="ch-company" placeholder="Your company" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="ch-email">Email</label>
+                  <input type="email" id="ch-email" placeholder="you@company.com" />
+                </div>
+                <div class="form-group">
+                  <label for="ch-phone">Phone</label>
+                  <input type="tel" id="ch-phone" placeholder="657-000-0000" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="ch-challenge">Challenge Description</label>
+                <textarea id="ch-challenge" rows="6" placeholder="Describe the specific challenge or obstacle your business is facing. The more detail you provide, the more targeted your analysis will be."></textarea>
+              </div>
+              <button class="btn btn-primary btn-full" id="submit-challenge-btn">
+                <span class="btn-icon">→</span>
+                SUBMIT CHALLENGE
+              </button>
+              <p class="form-disclaimer">Submissions are stored securely. We never share your information.</p>
+            </div>
+          </div>
+
+          <div class="webhook-placeholder">
+            <div class="webhook-label">⚙ Make.com Integration Placeholder</div>
+            <code class="webhook-code">
+              &lt;!-- CONFIGURE: Replace with your Make.com webhook URL --&gt;<br />
+              &lt;!-- const WEBHOOK_URL = "https://hook.us1.make.com/YOUR_WEBHOOK_ID"; --&gt;<br />
+              &lt;!-- Submissions POST JSON: {name, company, email, phone, challenge, timestamp} --&gt;
+            </code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-mark">▶</span>
+          <span class="logo-text">RevenueOS</span>
+        </a>
+        <p class="footer-tagline">Business Challenge & Opportunity Platform</p>
+      </div>
+      <div class="footer-links">
+        <a href="scan.html">Revenue Scan</a>
+        <a href="playbooks.html">Playbooks</a>
+        <a href="framework.html">Framework</a>
+        <a href="challenge.html">Submit Challenge</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="partner.html">Partners</a>
+        <a href="pilot.html">Founding Pilot</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 RevenueOS. All rights reserved.</span>
+        <span class="footer-status"><span class="pulse-dot small"></span> Systems Operational</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

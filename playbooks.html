@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playbooks — RevenueOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .playbook-hero-stat { font-family: var(--mono); font-size: 11px; color: var(--green); background: var(--green-glow2); border: 1px solid var(--green-dark); padding: 4px 12px; border-radius: 100px; display: inline-block; margin-bottom: 20px; }
+    .playbooks-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .playbook-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: border-color var(--tr), transform var(--tr), box-shadow var(--tr); }
+    .playbook-card:hover { border-color: var(--green-dark); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+    .playbook-card--locked { opacity: 0.7; }
+    .playbook-card--locked:hover { transform: none; border-color: var(--border); box-shadow: none; }
+    .pb-card-header { padding: 24px 24px 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .pb-icon-wrap { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+    .pb-icon-wrap--green { background: rgba(0,255,136,0.1); border: 1px solid var(--green-dark); }
+    .pb-icon-wrap--locked { background: var(--bg-card2); border: 1px solid var(--border); }
+    .pb-badge { font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; flex-shrink: 0; }
+    .pb-badge--free { background: var(--green-glow2); border: 1px solid var(--green-dark); color: var(--green); }
+    .pb-badge--locked { background: var(--bg-card2); border: 1px solid var(--border); color: var(--text-dim); }
+    .pb-card-body { padding: 20px 24px; }
+    .pb-title { font-size: 18px; font-weight: 700; color: #fff; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .pb-desc { font-size: 14px; color: var(--text-muted); line-height: 1.65; margin-bottom: 16px; }
+    .pb-meta { display: flex; gap: 16px; margin-bottom: 20px; }
+    .pb-meta-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); font-family: var(--mono); }
+    .pb-meta-icon { color: var(--green); }
+    .pb-steps { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--border); }
+    .pb-step { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+    .pb-step:last-child { border-bottom: none; }
+    .pb-step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--green-glow2); border: 1px solid var(--green-dark); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--green); flex-shrink: 0; margin-top: 2px; }
+    .pb-step-content { flex: 1; }
+    .pb-step-title { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .pb-step-detail { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+    .pb-step-tag { display: inline-block; margin-top: 6px; font-family: var(--mono); font-size: 9px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); opacity: 0.7; }
+    .pb-outcome { margin: 20px 24px 24px; padding: 16px; background: rgba(0,255,136,0.05); border: 1px solid var(--green-dark); border-radius: var(--radius-sm); }
+    .pb-outcome-label { font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green); margin-bottom: 6px; }
+    .pb-outcome-text { font-size: 13px; color: var(--text); font-weight: 600; line-height: 1.5; }
+    .pb-lock-overlay { padding: 32px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .pb-lock-icon { font-size: 32px; color: var(--text-dim); }
+    .pb-lock-title { font-size: 16px; font-weight: 700; color: var(--text-muted); }
+    .pb-lock-desc { font-size: 13px; color: var(--text-dim); line-height: 1.6; max-width: 280px; }
+    .pb-preview-steps { width: 100%; display: flex; flex-direction: column; gap: 8px; margin: 4px 0 16px; }
+    .pb-preview-step { height: 36px; background: var(--bg-card2); border: 1px solid var(--border); border-radius: var(--radius-sm); display: flex; align-items: center; padding: 0 14px; gap: 10px; }
+    .pb-preview-step-num { width: 20px; height: 20px; border-radius: 50%; background: var(--border); flex-shrink: 0; }
+    .pb-preview-step-line { height: 8px; background: var(--border); border-radius: 4px; flex: 1; }
+    .upgrade-banner { background: linear-gradient(135deg, var(--bg-card) 60%, rgba(0,77,40,0.3)); border: 1px solid var(--green-dark); border-radius: var(--radius); padding: 40px; display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-top: 60px; position: relative; overflow: hidden; box-shadow: 0 0 40px rgba(0,255,136,0.07); flex-wrap: wrap; }
+    .ub-glow { position: absolute; top: -80px; right: -80px; width: 300px; height: 300px; background: radial-gradient(ellipse, rgba(0,255,136,0.1), transparent 70%); pointer-events: none; }
+    .ub-left { flex: 1; min-width: 260px; }
+    .ub-eyebrow { font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--green); margin-bottom: 10px; }
+    .ub-title { font-size: 24px; font-weight: 700; color: #fff; letter-spacing: -0.03em; margin-bottom: 10px; }
+    .ub-desc { font-size: 14px; color: var(--text-muted); line-height: 1.65; margin-bottom: 20px; }
+    .ub-features { display: flex; flex-direction: column; gap: 8px; }
+    .ub-feature { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); }
+    .ub-check { color: var(--green); font-size: 12px; font-weight: 700; }
+    .ub-right { text-align: center; flex-shrink: 0; }
+    .ub-price { font-family: var(--mono); }
+    .ub-price-num { font-size: 52px; font-weight: 700; color: #fff; line-height: 1; letter-spacing: -0.04em; }
+    .ub-price-mo { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; }
+    @media (max-width: 768px) { .playbooks-grid { grid-template-columns: 1fr; } .upgrade-banner { flex-direction: column; } }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">▶</span>
+        <span class="logo-text">RevenueOS</span>
+      </a>
+      <div class="nav-links">
+        <a href="scan.html">Scan</a>
+        <a href="framework.html">Framework</a>
+        <a href="playbooks.html" class="nav-active">Playbooks</a>
+        <a href="challenge.html">Challenges</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="partner.html">Partners</a>
+        <a href="pilot.html">Pilot</a>
+        <a href="contact.html" class="nav-cta">Contact</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="scan.html" class="mobile-link">Scan</a>
+      <a href="framework.html" class="mobile-link">Framework</a>
+      <a href="playbooks.html" class="mobile-link">Playbooks</a>
+      <a href="challenge.html" class="mobile-link">Challenges</a>
+      <a href="pricing.html" class="mobile-link">Pricing</a>
+      <a href="partner.html" class="mobile-link">Partners</a>
+      <a href="pilot.html" class="mobile-link">Pilot</a>
+      <a href="contact.html" class="mobile-link">Contact</a>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="container">
+      <div class="playbook-hero-stat">✦ 4 Playbooks Available Free · 4 Locked in DIAGNOSE</div>
+      <div class="page-eyebrow">Revenue Playbooks</div>
+      <h1 class="page-title">Step-by-Step Recovery Plans</h1>
+      <p class="page-sub">Each playbook maps a specific revenue leak to a concrete action plan — with timelines, scripts, and expected outcomes. Run your scan first to see which ones apply to your business.</p>
+      <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap">
+        <a href="scan.html" class="btn btn-primary">⬡ Run Your Scan First</a>
+        <a href="pricing.html" class="btn btn-outline">Unlock All 8 Playbooks →</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+
+      <!-- FREE TIER LABEL -->
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:28px">
+        <div style="font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--green)">Free — Included in Your Scan</div>
+        <div style="flex:1;height:1px;background:var(--border)"></div>
+      </div>
+
+      <div class="playbooks-grid">
+
+        <!-- PLAYBOOK 1: MISSED CALLS — FREE -->
+        <div class="playbook-card">
+          <div class="pb-card-header">
+            <div class="pb-icon-wrap pb-icon-wrap--green">📞</div>
+            <span class="pb-badge pb-badge--free">FREE</span>
+          </div>
+          <div class="pb-card-body">
+            <div class="pb-title">Missed Call Recovery Playbook</div>
+            <div class="pb-desc">Every missed call is a missed sale. This playbook shows you exactly how to recapture that revenue with a simple system you can set up this week.</div>
+            <div class="pb-meta">
+              <div class="pb-meta-item"><span class="pb-meta-icon">⏱</span> 3–5 days to implement</div>
+              <div class="pb-meta-item"><span class="pb-meta-icon">$</span> Avg. $2,400/mo recovered</div>
+            </div>
+          </div>
+          <div class="pb-steps">
+            <div class="pb-step" style="padding: 16px 24px 16px; border-bottom: 1px solid var(--border);">
+              <div class="pb-step-num">1</div>
+              <div class="pb-step-content">
+                <div class="pb-step-title">Audit your missed calls for the last 30 days</div>
+                <div class="pb-step-detail">Pull your phone system report or check your voicemail log. Count missed calls and note the times — you'll likely see a pattern (lunch hours, after 5pm, weekends).</div>
+                <div class="pb-step-tag">Day 1</div>
+              </div>
+            </div>
+            <div class="pb-step" style="padding: 16px 24px 16px; border-bottom: 1px solid var(--border);">
+              <div class="pb-step-num">2</div>
+              <div class="pb-step-content">
+                <div class="pb-step-title">Set up an auto-text reply for missed calls</div>
+                <div class="pb-step-detail">Use a tool like Google Voice, OpenPhone, or your existing CRM. Send this message: "Hi, this is [Business Name]. Sorry we missed you — we'd love to help. Reply here or call us back at [number] and we'll get you scheduled right away."</div>
+                <div class="pb-step-tag">Day 1–2</div>
+              </div>
+            </div>
+            <div class="pb-step" style="padding: 16px 24px 16px; border-bottom: 1px solid var(--border);">
+              <div class="pb-step-num">3</div>
+              <div class="pb-step-content">
+                <div class="pb-step-title">Call back every missed call within 2 hours</div>
+                <div class="pb-step-detail">Studies show a lead contacted within 5 minutes is 9x more likely to convert. Build a rule: if you miss a call, someone on your team returns it within 2 hours minimum. Block time on your calendar for this daily.</div>
+                <div class="pb-step-tag">Day 2–3</div>
+              </div>
+            </div>
+            <div class="pb-step" style="padding: 16px 24px 16px; border-bottom: 1px solid var(--border);">
+              <div class="pb-step-num">4</div>
+              <div class="pb-step-content">
+                <div class="pb-step-title">Cover your peak missed-call windows</div>
+                <div class="pb-step-detail">Based on your audit, shift your coverage schedule or use an answering service during high-miss times. Options: Ruby Receptionists, Smith.ai, or even a part-time call handler. Cost is usually $200–$400/mo — a fraction of what missed calls cost you.</div>
+                <div class="pb-step-tag">Day 3–5</div>
+              </div>
+            </div>
+            <div class="pb-step" style="padding: 16px 24px 16px;">
+              <div class="pb-step-num">5</div>
+              <div class="pb-step-content">
+                <div class="pb-step-title">Track your call answer rate weekly</div>
+                <div class="pb-step-detail">Set a goal: answer 90%+ of calls within business hours. Track it weekly and make it a team metric. What gets measured gets improved.</div>
+                <div class="pb-step-tag">Ongoing</div>
+              </div>
+            </div>
+          </div>
+          <div class="pb-outcome">
+            <div class="pb-outcome-label">Expected Outcome</div>
+            <div class="pb-outcome-text">Businesses that implement this system typically recover 15–25% of previously missed call revenue within the first 30 days.</div>
+          </div>
+        </div>
+
+        <!-- PLAYBOOK 2: NO-SHOWS — FREE -->
+        <div class="playbook-card">
+          <div class="pb-card-header">
+            <div class="pb-icon-wrap pb-icon-wrap--green">📅</div>
+            <span class="pb-badge pb-badge--free">FREE</span>
+          </div>
+          <div class="pb-card-body">
+            <div class="pb-title">No-Show Reduction Playbook</div>
+            <div class="pb-desc">A 10% no-show rate on 40 jobs a month costs you real money every single week. This playbook cuts it in half with a simple confirmation sequence.</div>
+            <div class="pb-meta">
+              <div class="pb-meta-item"><span class="pb-meta-icon">⏱</span> 2–3 days to implement</div>
+              <div class="pb-meta-item"><span class="pb-meta-icon">$</span> Avg. $1,200/mo recovered</div>
+            </div>
+          </div>
+          <div class="pb-steps">
+            <div class="pb-step" style="padding: 16px 24px 16px; border-bottom: 1px solid var(--border);">
+              <div class="pb-step-num">1</div>
+              <div class="pb-step-content">
+                <div class="pb-step-title">Send a confirmation text 48 hours before every job</div>
+                <div class="pb-step-detail">Message: "Hi [Name], confirming your appointment with [Business] on [Day] at [Time]. Reply YES to confirm or call us to reschedule. We look forward to seeing you!" — Simple, direct, requires a response.</div>
+                <div class="pb-step-tag">Implement Day 1</div>
+              </div>
+            </div>
+            <div class="pb-step" style="padding: 16px 24px 16px; border-bottom: 1px solid var(--border);">
+              <div class="pb-step-num">2</div>
+              <div class="pb-step-content">
+                <div class="pb-step-title">Send a reminder 2 hours before the job</div>
+                <div class="pb-step-detail">Message: "Reminder: [Technician/Team] is on their way to you today at [Time]. Questions? Call or text us at [number]." This one catches people who forgot and gives them a chance to reschedule rather than just not showing up.</div>
+                <div class="pb-step-tag">Implement Day 1</div>
+              </div>
+            </div>
+            <div class="pb-step" style="padding: 16px 24px 16px; border-bottom: 1px solid var(--border);">
+              <div class="pb-step-num">3</div>
+              <div class="pb-step-content">
+                <div class="pb-step-title">Require a deposit on first-time customers</div>
+                <div class="pb-step-detail">A $25–$50 deposit (applied to the job) eliminates most no-shows from new customers. People who pay something show up. Use Square, Stripe, or your booking software to collect upfront.</div>
+                <div class="pb-step-tag">Day 2</div>
+              </div>
+            </div>
+            <div class="pb-step" style="padding: 16px 24px 16px; border-bottom: 1px solid var(--border);">
+              <div class="pb-step-num">4</div>
+              <div class="pb-step-content">
+                <div class="pb-step-title">Have a cancellation policy — and enforce it</div>
+                <div class="pb-step-detail">Write a simple policy: "Cancellations within 24 hours of your appointment are subject to a $X fee." Post it on your booking page. It doesn't need to be aggressive — just existing sets an expectation that your time has value.</div>
+                <div class="pb-step-tag">Day 2–3</div>
+              </div>
+            </div>
+            <div class="pb-step" style="padding: 16px 24px 16px;">
+              <div class="pb-step-num">5</div>
+              <div class="pb-step-content">
+                <div class="pb-step-title">Fill cancellation slots with a waitlist</div>
+                <div class="pb-step-detail">Keep a simple list of customers who said "call me if something opens up." When a no-show happens, work the list immediately. One call can fill a $300–$800 job slot same-day.</div>
+                <div class="pb-step-tag">Ongoing</div>
+              </div>
+            </div>
+          </div>
+          <div class="pb-outcome">
+            <div class="pb-outcome-label">Expected Outcome</div>
+            <div class="pb-outcome-text">Most businesses cut their no-show rate from 10–15% down to 3–5% within 2–3 weeks of implementing this sequence.</div>
+          </div>
+        </div>
+
+        <!-- PLAYBOOK 3: INVOICE COLLECTION — FREE -->
+        <div class="playbook-card">
+          <div class="pb-card-header">
+            <div class="pb-icon-wrap pb-icon-wrap--green">🧾</div>
+            <span class="pb-badge pb-badge--free">FREE</span>
+          </div>
+          <div class="pb-card-body">
+            <div class="pb-title">Invoice Collection Playbook</div>
+            <div class="pb-desc">Outstanding invoices sitting in your books aren't just unpaid — they're actively costing you cash flow and capacity. This playbook gets them paid without damaging client relationships.</div>
+            <div class="pb-meta">
+              <div class="pb-meta-item"><span class="pb-meta-icon">⏱</span> 1 week to implement</div>
+              <div class="pb-meta-item"><span class="pb-meta-icon">$</span> Avg. 60% of outstanding recovered</div>
+            </div>
+          </div>
+          <div class="pb-steps">
+            <div class="pb-step" style="padding: 16px 24px 16px; border-bottom: 1px solid var(--border);">
+              <div class="pb-step-num">1</div>
+              <div class="pb-step-content">
+                <div class="pb-step-title">List every outstanding invoice over 14 days old</div>
+                <div class="pb-step-detail">Pull this from QuickBooks, FreshBooks, or wherever you invoice. Sort by amount — largest first. You're going to work this list from the top down. Knowing the total number will also motivate you to act.</div>
+                <div class="pb-step-tag">Day 1</div>
+              </div>
+            </div>
+            <div class="pb-step" style="padding: 16px 24px 16px; border-bottom: 1px solid var(--border);">
+              <div class="pb-step-num">2</div>
+              <div class="pb-step-content">
+                <div class="pb-step-title">Send a friendly "just checking in" message</div>
+                <div class="pb-step-detail">Text or email: "Hi [Name], hope everything went well with [service]. Just following up on invoice #[X] for $[amount] — let me know if you have any questions or if you'd like to settle this up. We appreciate you!" — Warm, not aggressive. Most people pay on the first reminder.</div>
+                <div class="pb-step-tag">Day 1–2</div>
+              </div>
+            </div>
+            <div class="pb-step" style="padding: 16px 24px 16px; border-bottom: 1px solid var(--border);">
+              <div class="pb-step-num">3</div>
+              <div class="pb-step-content">
+                <div class="pb-step-title">Offer a payment link in every follow-up</div>
+                <div class="pb-step-detail">The #1 reason invoices go unpaid is friction. Include a direct payment link every time — Square, Stripe, PayPal, Venmo, whatever you use. Make paying the easiest thing they can do when they read your message.</div>
+                <div class="pb-step-tag">Day 2</div>
+              </div>
+            </div>
+            <div class="pb-step" style="padding: 16px 24px 16px; border-bottom: 1px solid var(--border);">
+              <div class="pb-step-num">4</div>
+              <div class="pb-step-content">
+                <div class="pb-step-title">Escalate invoices over 30 days old to a phone call</div>
+                <div class="pb-step-detail">Call directly — don't email. Say: "Hi [Name], this is [Your Name] from [Business]. I'm following up on an outstanding balance of $[amount]. Can we get this taken care of today? I can take a card over the phone right now." Direct and professional.</div>
+                <div class="pb-step-tag">Day 3–5</div>
+              </div>
+            </div>
+            <div class="pb-step" style="padding: 16px 24px 16px;">
+              <div class="pb-step-num">5</div>
+              <div class="pb-step-content">
+                <div class="pb-step-title">For invoices over 60 days, offer a payment plan</div>
+                <div class="pb-step-detail">Some clients genuinely can't pay a lump sum. Offer to split it over 2–3 months. Getting partial payments is better than writing it off. Collect card info and auto-charge the agreed amounts.</div>
+                <div class="pb-step-tag">Day 5–7</div>
+              </div>
+            </div>
+          </div>
+          <div class="pb-outcome">
+            <div class="pb-outcome-label">Expected Outcome</div>
+            <div class="pb-outcome-text">Businesses that run this collection sequence recover an average of 60% of outstanding balances within 30 days. The reminder + payment link step alone typically collects 40%.</div>
+          </div>
+        </div>
+
+        <!-- PLAYBOOK 4: PRICING UPLIFT — FREE -->
+        <div class="playbook-card">
+          <div class="pb-card-header">
+            <div class="pb-icon-wrap pb-icon-wrap--green">💰</div>
+            <span class="pb-badge pb-badge--free">FREE</span>
+          </div>
+          <div class="pb-card-body">
+            <div class="pb-title">Pricing Optimization Playbook</div>
+            <div class="pb-desc">Most service businesses are undercharging — not because they're bad at their work, but because they haven't raised prices since year one. This playbook shows you how to increase prices without losing clients.</div>
+            <div class="pb-meta">
+              <div class="pb-meta-item"><span class="pb-meta-icon">⏱</span> 2 weeks to implement</div>
+              <div class="pb-meta-item"><span class="pb-meta-icon">$</span> Avg. $1,800/mo added revenue</div>
+            </div>
+          </div>
+          <div class="pb-steps">
+            <div class="pb-step" style="padding: 16px 24px 16px; border-bottom: 1px solid var(--border);">
+              <div class="pb-step-num">1</div>
+              <div class="pb-step-content">
+                <div class="pb-step-title">Check what your competitors are charging right now</div>
+                <div class="pb-step-detail">Call 3 competitors as a "customer" and get quotes. Check Google, Yelp, and Thumbtack. If you're at the bottom of the range, you have immediate room to raise. If you're in the middle, you have room after improving your positioning.</div>
+                <div class="pb-step-tag">Day 1–2</div>
+              </div>
+            </div>
+            <div class="pb-step" style="padding: 16px 24px 16px; border-bottom: 1px solid var(--border);">
+              <div class="pb-step-num">2</div>
+              <div class="pb-step-content">
+                <div class="pb-step-title">Raise prices on new customers first</div>
+                <div class="pb-step-detail">The lowest-risk move: increase your rate for all new inquiries by 10–15%. Existing clients stay at their current rate for now. Track your close rate — if you're still closing 60%+ of quotes, your new price is working. You may even find your close rate doesn't drop at all.</div>
+                <div class="pb-step-tag">Day 3–5</div>
+              </div>
+            </div>
+            <div class="pb-step" style="padding: 16px 24px 16px; border-bottom: 1px solid var(--border);">
+              <div class="pb-step-num">3</div>
+              <div class="pb-step-content">
+                <div class="pb-step-title">Add a "premium" service tier</div>
+                <div class="pb-step-detail">Don't just raise the price — add something. A premium tier might include: priority scheduling, a warranty or guarantee, a follow-up check, or faster turnaround. Charge 20–30% more. Some clients will upgrade just because it's there.</div>
+                <div class="pb-step-tag">Week 1</div>
+              </div>
+            </div>
+            <div class="pb-step" style="padding: 16px 24px 16px; border-bottom: 1px solid var(--border);">
+              <div class="pb-step-num">4</div>
+              <div class="pb-step-content">
+                <div class="pb-step-title">Notify existing clients of a price adjustment</div>
+                <div class="pb-step-detail">After 30–60 days of testing on new clients, bring existing clients up. Send a letter or email: "Due to rising costs and our commitment to quality service, we're adjusting our rates effective [date]. Your new rate will be $[amount]. We value your business and look forward to continuing to serve you." Give 30 days notice. You'll lose very few clients.</div>
+                <div class="pb-step-tag">Week 2</div>
+              </div>
+            </div>
+            <div class="pb-step" style="padding: 16px 24px 16px;">
+              <div class="pb-step-num">5</div>
+              <div class="pb-step-content">
+                <div class="pb-step-title">Review pricing every 6 months</div>
+                <div class="pb-step-detail">Set a calendar reminder. Your costs go up every year — your prices need to keep pace. Businesses that review pricing twice a year consistently outperform those that don't. Small regular increases are far less disruptive than large infrequent ones.</div>
+                <div class="pb-step-tag">Ongoing</div>
+              </div>
+            </div>
+          </div>
+          <div class="pb-outcome">
+            <div class="pb-outcome-label">Expected Outcome</div>
+            <div class="pb-outcome-text">A 10% price increase on $60K/month in revenue = $6,000/month in additional revenue with no new customers required. Most businesses lose fewer than 5% of clients when done correctly.</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- LOCKED PLAYBOOKS -->
+      <div style="display:flex;align-items:center;gap:12px;margin:52px 0 28px">
+        <div style="font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-muted)">Locked — Available in DIAGNOSE Plan ($49/mo)</div>
+        <div style="flex:1;height:1px;background:var(--border)"></div>
+        <a href="pricing.html" style="font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--green);text-decoration:none">Unlock All →</a>
+      </div>
+
+      <div class="playbooks-grid">
+
+        <!-- LOCKED 1: NEW CUSTOMER RETENTION -->
+        <div class="playbook-card playbook-card--locked">
+          <div class="pb-card-header">
+            <div class="pb-icon-wrap pb-icon-wrap--locked">🔄</div>
+            <span class="pb-badge pb-badge--locked">🔒 DIAGNOSE</span>
+          </div>
+          <div class="pb-card-body">
+            <div class="pb-title" style="color:var(--text-muted)">New Customer Retention Playbook</div>
+            <div class="pb-desc">Turn one-time customers into recurring revenue with a structured follow-up sequence that brings them back before they forget you exist.</div>
+            <div class="pb-meta">
+              <div class="pb-meta-item"><span class="pb-meta-icon" style="color:var(--text-dim)">⏱</span> 1 week to implement</div>
+              <div class="pb-meta-item"><span class="pb-meta-icon" style="color:var(--text-dim)">$</span> Avg. 30% repeat rate increase</div>
+            </div>
+          </div>
+          <div class="pb-lock-overlay">
+            <div class="pb-preview-steps">
+              <div class="pb-preview-step"><div class="pb-preview-step-num"></div><div class="pb-preview-step-line" style="width:70%"></div></div>
+              <div class="pb-preview-step"><div class="pb-preview-step-num"></div><div class="pb-preview-step-line" style="width:55%"></div></div>
+              <div class="pb-preview-step"><div class="pb-preview-step-num"></div><div class="pb-preview-step-line" style="width:80%"></div></div>
+              <div class="pb-preview-step"><div class="pb-preview-step-num"></div><div class="pb-preview-step-line" style="width:45%"></div></div>
+              <div class="pb-preview-step"><div class="pb-preview-step-num"></div><div class="pb-preview-step-line" style="width:65%"></div></div>
+            </div>
+            <div class="pb-lock-icon">🔒</div>
+            <div class="pb-lock-title">Unlock with DIAGNOSE</div>
+            <div class="pb-lock-desc">Get the complete 5-step retention sequence, email templates, and timing guide.</div>
+            <a href="pricing.html" class="btn btn-outline" style="margin-top:4px">Unlock for $49/mo →</a>
+          </div>
+        </div>
+
+        <!-- LOCKED 2: SLOW SEASON SURVIVAL -->
+        <div class="playbook-card playbook-card--locked">
+          <div class="pb-card-header">
+            <div class="pb-icon-wrap pb-icon-wrap--locked">📉</div>
+            <span class="pb-badge pb-badge--locked">🔒 DIAGNOSE</span>
+          </div>
+          <div class="pb-card-body">
+            <div class="pb-title" style="color:var(--text-muted)">Slow Season Survival Playbook</div>
+            <div class="pb-desc">Stop dreading the off-season. This playbook shows you how to use slow periods to generate cash, build your pipeline, and come out stronger every time.</div>
+            <div class="pb-meta">
+              <div class="pb-meta-item"><span class="pb-meta-icon" style="color:var(--text-dim)">⏱</span> Plan 4–6 weeks in advance</div>
+              <div class="pb-meta-item"><span class="pb-meta-icon" style="color:var(--text-dim)">$</span> Avg. 40% revenue lift in slow months</div>
+            </div>
+          </div>
+          <div class="pb-lock-overlay">
+            <div class="pb-preview-steps">
+              <div class="pb-preview-step"><div class="pb-preview-step-num"></div><div class="pb-preview-step-line" style="width:60%"></div></div>
+              <div class="pb-preview-step"><div class="pb-preview-step-num"></div><div class="pb-preview-step-line" style="width:75%"></div></div>
+              <div class="pb-preview-step"><div class="pb-preview-step-num"></div><div class="pb-preview-step-line" style="width:50%"></div></div>
+              <div class="pb-preview-step"><div class="pb-preview-step-num"></div><div class="pb-preview-step-line" style="width:85%"></div></div>
+              <div class="pb-preview-step"><div class="pb-preview-step-num"></div><div class="pb-preview-step-line" style="width:40%"></div></div>
+            </div>
+            <div class="pb-lock-icon">🔒</div>
+            <div class="pb-lock-title">Unlock with DIAGNOSE</div>
+            <div class="pb-lock-desc">Get the complete seasonal revenue plan with promotion templates and cash flow tactics.</div>
+            <a href="pricing.html" class="btn btn-outline" style="margin-top:4px">Unlock for $49/mo →</a>
+          </div>
+        </div>
+
+        <!-- LOCKED 3: REFERRAL ENGINE -->
+        <div class="playbook-card playbook-card--locked">
+          <div class="pb-card-header">
+            <div class="pb-icon-wrap pb-icon-wrap--locked">🗣️</div>
+            <span class="pb-badge pb-badge--locked">🔒 DIAGNOSE</span>
+          </div>
+          <div class="pb-card-body">
+            <div class="pb-title" style="color:var(--text-muted)">Referral Engine Playbook</div>
+            <div class="pb-desc">Word-of-mouth is the highest-ROI marketing available to a service business. This playbook builds a repeatable system that generates referrals on autopilot.</div>
+            <div class="pb-meta">
+              <div class="pb-meta-item"><span class="pb-meta-icon" style="color:var(--text-dim)">⏱</span> 2 weeks to implement</div>
+              <div class="pb-meta-item"><span class="pb-meta-icon" style="color:var(--text-dim)">$</span> Avg. 3–5 new clients/mo added</div>
+            </div>
+          </div>
+          <div class="pb-lock-overlay">
+            <div class="pb-preview-steps">
+              <div class="pb-preview-step"><div class="pb-preview-step-num"></div><div class="pb-preview-step-line" style="width:65%"></div></div>
+              <div class="pb-preview-step"><div class="pb-preview-step-num"></div><div class="pb-preview-step-line" style="width:80%"></div></div>
+              <div class="pb-preview-step"><div class="pb-preview-step-num"></div><div class="pb-preview-step-line" style="width:55%"></div></div>
+              <div class="pb-preview-step"><div class="pb-preview-step-num"></div><div class="pb-preview-step-line" style="width:70%"></div></div>
+              <div class="pb-preview-step"><div class="pb-preview-step-num"></div><div class="pb-preview-step-line" style="width:45%"></div></div>
+            </div>
+            <div class="pb-lock-icon">🔒</div>
+            <div class="pb-lock-title">Unlock with DIAGNOSE</div>
+            <div class="pb-lock-desc">Get the referral request scripts, incentive structure, and tracking template.</div>
+            <a href="pricing.html" class="btn btn-outline" style="margin-top:4px">Unlock for $49/mo →</a>
+          </div>
+        </div>
+
+        <!-- LOCKED 4: UPSELL & ADD-ON -->
+        <div class="playbook-card playbook-card--locked">
+          <div class="pb-card-header">
+            <div class="pb-icon-wrap pb-icon-wrap--locked">⬆️</div>
+            <span class="pb-badge pb-badge--locked">🔒 DIAGNOSE</span>
+          </div>
+          <div class="pb-card-body">
+            <div class="pb-title" style="color:var(--text-muted)">Upsell & Add-On Revenue Playbook</div>
+            <div class="pb-desc">The easiest sale you'll ever make is to a customer who's already saying yes. This playbook shows you exactly when and how to offer add-ons without feeling pushy.</div>
+            <div class="pb-meta">
+              <div class="pb-meta-item"><span class="pb-meta-icon" style="color:var(--text-dim)">⏱</span> 3 days to implement</div>
+              <div class="pb-meta-item"><span class="pb-meta-icon" style="color:var(--text-dim)">$</span> Avg. 18% increase in avg. job value</div>
+            </div>
+          </div>
+          <div class="pb-lock-overlay">
+            <div class="pb-preview-steps">
+              <div class="pb-preview-step"><div class="pb-preview-step-num"></div><div class="pb-preview-step-line" style="width:72%"></div></div>
+              <div class="pb-preview-step"><div class="pb-preview-step-num"></div><div class="pb-preview-step-line" style="width:58%"></div></div>
+              <div class="pb-preview-step"><div class="pb-preview-step-num"></div><div class="pb-preview-step-line" style="width:84%"></div></div>
+              <div class="pb-preview-step"><div class="pb-preview-step-num"></div><div class="pb-preview-step-line" style="width:48%"></div></div>
+              <div class="pb-preview-step"><div class="pb-preview-step-num"></div><div class="pb-preview-step-line" style="width:66%"></div></div>
+            </div>
+            <div class="pb-lock-icon">🔒</div>
+            <div class="pb-lock-title">Unlock with DIAGNOSE</div>
+            <div class="pb-lock-desc">Get the upsell menu template, conversation scripts, and timing guide by industry.</div>
+            <a href="pricing.html" class="btn btn-outline" style="margin-top:4px">Unlock for $49/mo →</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- UPGRADE BANNER -->
+      <div class="upgrade-banner">
+        <div class="ub-glow"></div>
+        <div class="ub-left">
+          <div class="ub-eyebrow">DIAGNOSE Plan — $49/mo</div>
+          <div class="ub-title">Unlock All 8 Playbooks + Full Leak Analysis</div>
+          <div class="ub-desc">Get the complete playbook library plus deeper diagnostic tools — including your full Leak Analysis report, Executive Brief, and everything you need to execute across all 6 revenue pillars.</div>
+          <div class="ub-features">
+            <div class="ub-feature"><span class="ub-check">✓</span> All 8 Revenue Playbooks unlocked</div>
+            <div class="ub-feature"><span class="ub-check">✓</span> Full Leak Analysis report</div>
+            <div class="ub-feature"><span class="ub-check">✓</span> DIY Recovery tools & templates</div>
+            <div class="ub-feature"><span class="ub-check">✓</span> Executive Brief for your business</div>
+            <div class="ub-feature"><span class="ub-check">✓</span> Up to 10 users</div>
+            <div class="ub-feature"><span class="ub-check">✓</span> 14-day free trial — no credit card required</div>
+          </div>
+        </div>
+        <div class="ub-right">
+          <div class="ub-price">
+            <div class="ub-price-num">$49</div>
+            <div class="ub-price-mo">/month after trial</div>
+          </div>
+          <a href="mailto:onfleakmode85@gmail.com?subject=RevenueOS%20DIAGNOSE%20Plan%20-%20Get%20Started&body=Hi%2C%0A%0AI%27d%20like%20to%20unlock%20all%208%20playbooks%20and%20get%20started%20on%20the%20DIAGNOSE%20plan.%0A%0AName%3A%0ABusiness%3A%0APhone%3A" class="btn btn-primary" style="width:100%;margin-bottom:10px">START FREE TRIAL</a>
+          <p style="font-size:11px;color:var(--text-dim);font-family:var(--mono)">14 days free · No credit card required</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-mark">▶</span>
+          <span class="logo-text">RevenueOS</span>
+        </a>
+        <p class="footer-tagline">Business Challenge & Opportunity Platform</p>
+      </div>
+      <div class="footer-links">
+        <a href="scan.html">Revenue Scan</a>
+        <a href="playbooks.html">Playbooks</a>
+        <a href="framework.html">Framework</a>
+        <a href="challenge.html">Submit Challenge</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="partner.html">Partners</a>
+        <a href="pilot.html">Founding Pilot</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 RevenueOS. All rights reserved.</span>
+        <span class="footer-status"><span class="pulse-dot small"></span> Systems Operational</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

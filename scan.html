@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Revenue Opportunity Scan — RevenueOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">▶</span>
+        <span class="logo-text">RevenueOS</span>
+      </a>
+      <div class="nav-links">
+        <a href="scan.html" class="nav-active">Scan</a>
+        <a href="framework.html">Framework</a>
+        <a href="playbooks.html">Playbooks</a>
+        <a href="challenge.html">Challenges</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="partner.html">Partners</a>
+        <a href="pilot.html">Pilot</a>
+        <a href="contact.html" class="nav-cta">Contact</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="scan.html" class="mobile-link">Scan</a>
+      <a href="framework.html" class="mobile-link">Framework</a>
+      <a href="playbooks.html" class="mobile-link">Playbooks</a>
+      <a href="challenge.html" class="mobile-link">Challenges</a>
+      <a href="pricing.html" class="mobile-link">Pricing</a>
+      <a href="partner.html" class="mobile-link">Partners</a>
+      <a href="pilot.html" class="mobile-link">Pilot</a>
+      <a href="contact.html" class="mobile-link">Contact</a>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="container">
+      <div class="page-eyebrow">Diagnostic Tool</div>
+      <h1 class="page-title">Revenue Opportunity Scan</h1>
+      <p class="page-sub">Enter your business numbers below. RevenueOS identifies where money is being left on the table — in under 30 seconds.</p>
+    </div>
+  </div>
+
+  <section class="section scan-section">
+    <div class="container">
+
+      <!-- V2: Stat bar above form -->
+      <div class="scan-intro-visual">
+        <div class="siv-stat">
+          <div class="siv-stat-num">$48K</div>
+          <div class="siv-stat-label">Median hidden revenue found per scan</div>
+        </div>
+        <div class="siv-stat">
+          <div class="siv-stat-num">4</div>
+          <div class="siv-stat-label">Revenue channels analyzed automatically</div>
+        </div>
+        <div class="siv-stat">
+          <div class="siv-stat-num">&lt;30s</div>
+          <div class="siv-stat-label">Time to complete your full scan</div>
+        </div>
+        <div class="siv-stat">
+          <div class="siv-stat-num">Free</div>
+          <div class="siv-stat-label">No cost, no account required</div>
+        </div>
+      </div>
+
+      <div class="scan-layout">
+        <!-- FORM -->
+        <div class="scan-form-card">
+          <div class="card-header">
+            <span class="card-badge">LIVE ANALYSIS</span>
+            <div class="card-dots"><span></span><span></span><span></span></div>
+          </div>
+
+          <!-- V2: Animated radar graphic inside form card -->
+          <div class="scan-visual" id="scan-visual">
+            <div class="scan-radar">
+              <div class="radar-ring"></div>
+              <div class="radar-ring"></div>
+              <div class="radar-ring"></div>
+              <div class="radar-sweep"></div>
+              <div class="radar-blip"></div>
+              <div class="radar-blip"></div>
+              <div class="radar-blip"></div>
+              <div class="radar-dot"></div>
+            </div>
+            <div class="scan-metrics">
+              <div class="scan-metric-row">
+                <div class="sm-label">Missed Call Revenue</div>
+                <div class="sm-bar"><div class="sm-fill" style="width:72%"></div></div>
+              </div>
+              <div class="scan-metric-row">
+                <div class="sm-label">No-Show Impact</div>
+                <div class="sm-bar"><div class="sm-fill" style="width:55%"></div></div>
+              </div>
+              <div class="scan-metric-row">
+                <div class="sm-label">Invoice Recovery</div>
+                <div class="sm-bar"><div class="sm-fill" style="width:83%"></div></div>
+              </div>
+              <div class="scan-metric-row">
+                <div class="sm-label">Pricing Uplift</div>
+                <div class="sm-bar"><div class="sm-fill" style="width:40%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="scan-form">
+            <div class="form-group">
+              <label for="monthly-revenue">Monthly Revenue</label>
+              <div class="input-wrap">
+                <span class="input-prefix">$</span>
+                <input type="number" id="monthly-revenue" placeholder="e.g. 50000" min="0" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="jobs-per-month">Jobs Completed Per Month</label>
+              <input type="number" id="jobs-per-month" placeholder="e.g. 40" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="missed-calls">Missed Calls Per Month</label>
+              <input type="number" id="missed-calls" placeholder="e.g. 15" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="no-show">No-Show Percentage <span class="label-hint">(%)</span></label>
+              <input type="number" id="no-show" placeholder="e.g. 10" min="0" max="100" />
+            </div>
+            <div class="form-group">
+              <label for="outstanding-invoices">Outstanding Invoices</label>
+              <div class="input-wrap">
+                <span class="input-prefix">$</span>
+                <input type="number" id="outstanding-invoices" placeholder="e.g. 8000" min="0" />
+              </div>
+            </div>
+            <button class="btn btn-primary btn-full" id="run-scan-btn">
+              <span class="btn-icon">⬡</span>
+              RUN REVENUE OPPORTUNITY SCAN
+            </button>
+          </div>
+        </div>
+
+        <!-- OUTPUT PANEL -->
+        <div class="scan-output" id="scan-output">
+          <div class="scan-idle" id="scan-idle">
+            <div class="idle-icon">◈</div>
+            <p class="idle-text">Enter your numbers and run the scan to reveal your hidden revenue opportunities.</p>
+            <div class="idle-lines">
+              <div class="idle-line" style="width:60%"></div>
+              <div class="idle-line" style="width:80%"></div>
+              <div class="idle-line" style="width:45%"></div>
+            </div>
+          </div>
+
+          <div class="scan-running hidden" id="scan-running">
+            <div class="scan-terminal">
+              <div class="terminal-header">
+                <span class="t-dot red"></span>
+                <span class="t-dot yellow"></span>
+                <span class="t-dot green"></span>
+                <span class="t-title">revenue_os — scan.sh</span>
+              </div>
+              <div class="terminal-body" id="terminal-body">
+                <div class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">revenue_scan --deep --all-channels</span></div>
+              </div>
+            </div>
+            <div class="scan-progress-wrap">
+              <div class="scan-progress-bar">
+                <div class="scan-progress-fill" id="scan-progress-fill"></div>
+              </div>
+              <span class="scan-pct" id="scan-pct">0%</span>
+            </div>
+          </div>
+
+          <div class="scan-results hidden" id="scan-results">
+            <div class="results-header">
+              <span class="results-badge">✓ ANALYSIS COMPLETE</span>
+              <h3 class="results-title">Opportunity Analysis Complete</h3>
+            </div>
+            <div class="results-grid">
+              <div class="result-card">
+                <div class="result-icon">💵</div>
+                <div class="result-label">Estimated Monthly Opportunity</div>
+                <div class="result-value">
+                  <span class="result-prefix">$</span>
+                  <span class="result-num" id="monthly-opp">0</span>
+                </div>
+              </div>
+              <div class="result-card result-card--accent">
+                <div class="result-icon">📈</div>
+                <div class="result-label">Estimated Annual Opportunity</div>
+                <div class="result-value">
+                  <span class="result-prefix">$</span>
+                  <span class="result-num" id="annual-opp">0</span>
+                </div>
+              </div>
+              <div class="result-card">
+                <div class="result-icon">🎯</div>
+                <div class="result-label">Priority Opportunity Area</div>
+                <div class="result-value result-value--text" id="priority-area">—</div>
+              </div>
+              <div class="result-card">
+                <div class="result-icon">⚡</div>
+                <div class="result-label">Opportunity Score</div>
+                <div class="result-value">
+                  <span class="result-num" id="opp-score">0</span>
+                  <span class="result-suffix">/100</span>
+                </div>
+                <div class="score-bar-wrap">
+                  <div class="score-bar-fill" id="score-bar-fill"></div>
+                </div>
+              </div>
+            </div>
+            <div class="results-cta">
+              <p class="results-note">Want a personalized expert review of these results?</p>
+              <a href="pilot.html" class="btn btn-primary" style="text-decoration:none">Request Pilot Review — $99 →</a>
+              <button class="btn btn-ghost" id="rescan-btn">Run Another Scan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- V2: Industry badges -->
+      <div style="margin-top:48px;">
+        <p style="font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-dim);margin-bottom:16px;">Built for service businesses including</p>
+        <div class="industry-badges">
+          <div class="industry-badge"><span class="ib-icon">❄</span> HVAC</div>
+          <div class="industry-badge"><span class="ib-icon">🔧</span> Plumbing</div>
+          <div class="industry-badge"><span class="ib-icon">⚡</span> Electrical</div>
+          <div class="industry-badge"><span class="ib-icon">🏠</span> Roofing</div>
+          <div class="industry-badge"><span class="ib-icon">🌿</span> Landscaping</div>
+          <div class="industry-badge"><span class="ib-icon">🧹</span> Cleaning</div>
+          <div class="industry-badge"><span class="ib-icon">🎨</span> Tattoo Studios</div>
+          <div class="industry-badge"><span class="ib-icon">🚗</span> Auto Services</div>
+          <div class="industry-badge"><span class="ib-icon">🔨</span> General Contracting</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social proof -->
+  <div class="social-proof-strip">
+    <div class="container">
+      <div class="proof-label">What business owners are saying</div>
+      <div class="proof-cards">
+        <div class="proof-card">
+          <div class="proof-quote">I had no idea I was losing nearly $6,000 a month just from missed calls and unpaid invoices. The scan made it impossible to ignore.</div>
+          <div class="proof-author">
+            <div class="proof-avatar">MR</div>
+            <div>
+              <div class="proof-name">Marcus R.</div>
+              <div class="proof-biz">HVAC Company Owner — Phoenix, AZ</div>
+              <div class="proof-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+        <div class="proof-card">
+          <div class="proof-quote">Ran the scan in two minutes. Found out my no-show rate was costing me over $3K a month. Now I actually track it.</div>
+          <div class="proof-author">
+            <div class="proof-avatar">TL</div>
+            <div>
+              <div class="proof-name">Tanya L.</div>
+              <div class="proof-biz">Residential Cleaning — Dallas, TX</div>
+              <div class="proof-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+        <div class="proof-card">
+          <div class="proof-quote">The pilot review gave me three things I could fix this week. The pricing recommendation alone paid for it ten times over.</div>
+          <div class="proof-author">
+            <div class="proof-avatar">JD</div>
+            <div>
+              <div class="proof-name">James D.</div>
+              <div class="proof-biz">Plumbing & Drain — Denver, CO</div>
+              <div class="proof-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-mark">▶</span>
+          <span class="logo-text">RevenueOS</span>
+        </a>
+        <p class="footer-tagline">Business Challenge & Opportunity Platform</p>
+      </div>
+      <div class="footer-links">
+        <a href="scan.html">Revenue Scan</a>
+        <a href="playbooks.html">Playbooks</a>
+        <a href="framework.html">Framework</a>
+        <a href="challenge.html">Submit Challenge</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="partner.html">Partners</a>
+        <a href="pilot.html">Founding Pilot</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 RevenueOS. All rights reserved.</span>
+        <span class="footer-status"><span class="pulse-dot small"></span> Systems Operational</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
